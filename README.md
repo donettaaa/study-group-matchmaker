@@ -1,16 +1,33 @@
-# React + Vite
+# 📚 Study Group Matchmaker Student ID: 11075374
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive web app that helps students find and join study groups based on skills, schedules, and interests.  
+Built with **React (Vite)**, **Firebase**, and deployed with **Vercel**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
+- 🔍 **Skill-based Partnering** – match students with complementary strengths  
+- 📅 **Calendar Matching** – schedule sessions without clashes  
+- 🤝 **AI Group Generator** – auto-suggest balanced groups  
+- 🎮 **Fun Matching Game** – spin-to-match with confetti effects  
+- 💬 **Messaging** – chat with group members after matching  
+- 🎨 **Colorful, Interactive UI** – playful design with animations for students  
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
+- **Frontend:** React (Vite), CSS animations, React Icons  
+- **Backend:** Firebase Authentication + Firestore  
+- **Deployment:** Vercel (free hosting)  
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📂 Project Setup
+
+### 1️⃣ Clone the repo
+```bash
+git clone https://github.com/donettaaa/study-group-matchmaker.git
+cd study-group-matchmaker
+
+## Install dependencies - npm install
+
