@@ -3,6 +3,8 @@
 An interactive web app that helps students find and join study groups based on skills, schedules, and interests.  
 Built with **React (Vite)**, **Firebase**, and deployed with **Vercel**.
 
+LINK TO WEB APP: https://study-group-matchmaker-ybxw.vercel.app/
+
 ---
 
 ## 🚀 Features
@@ -50,3 +52,5 @@ Week 4: Deployment + testing on Vercel
 ## ✅ 5. Submission checklist
 - Working **deployed URL**  
 - GitHub repo with code + README  
+
+
