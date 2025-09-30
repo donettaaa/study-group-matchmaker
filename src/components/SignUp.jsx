@@ -1,180 +1,118 @@
-// src/components/SignUp.jsx  — full replacement
-import React, { useState, useEffect, useRef } from "react";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+// src/components/SignUp.jsx
+import React, { useState } from "react";
+// single import of auth and db from the wrapper — do NOT duplicate
 import { auth, db } from "../firebase";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
-import { useNavigate } from "react-router-dom";
-import { FaUniversity } from "react-icons/fa";
+import { playClick, playHover, playSuccess } from "../utils/sounds"; // optional, keep if present
 
-/* Helper to play small beep */
-function beep(){
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = "sine"; o.frequency.value = 720;
-    g.gain.value = 0.03;
-    o.connect(g); g.connect(ctx.destination);
-    o.start(); setTimeout(()=>{ o.stop(); ctx.close(); }, 120);
-  } catch(e){}
-}
+export default function SignUp() {
+  const [name, setName] = useState("");
+  const [university, setUniversity] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [success, setSuccess] = useState("");
 
-/* small confetti util */
-function confettiBurst(){
-  const wrap = document.createElement("div");
-  wrap.className = "confetti-wrap";
-  const colors = ["#FFB997","#276EF1","#4DB6A3","#A79DF7","#F48C3B","#F8D049"];
-  for(let i=0;i<36;i++){
-    const p = document.createElement("div");
-    p.className = "confetti-piece";
-    p.style.background = colors[Math.floor(Math.random()*colors.length)];
-    p.style.left = (5 + Math.random()*90) + "%";
-    p.style.top = (-10 - Math.random()*20) + "vh";
-    p.style.width = (8 + Math.random()*18) + "px";
-    p.style.height = (10 + Math.random()*22) + "px";
-    p.style.animationDelay = (Math.random()*300) + "ms";
-    wrap.appendChild(p);
-  }
-  document.body.appendChild(wrap);
-  setTimeout(()=> wrap.remove(), 1700);
-}
-
-/* small toast util */
-function showToast(msg){
-  const t = document.createElement("div");
-  t.className = "toast";
-  t.innerText = msg;
-  document.body.appendChild(t);
-  setTimeout(()=> t.remove(), 1800);
-}
-
-export default function SignUp(){
-  const [name,setName] = useState("");
-  const [email,setEmail] = useState("");
-  const [pw,setPw] = useState("");
-  const [university,setUniversity] = useState("");
-  const [loading,setLoading] = useState(false);
-  const navigate = useNavigate();
-  const bgRef = useRef(null);
-
-  /* background icons configuration (positions are % / px for variety) */
-  const icons = [
-    { id:"i1", className:"bg-icon sketch slow", style:{ left:"6%", top:"8%" }, label:"📘" },
-    { id:"i2", className:"bg-icon book fast", style:{ right:"6%", top:"14%" }, label:"📚" },
-    { id:"i3", className:"bg-icon star slow", style:{ left:"12%", bottom:"8%" }, label:"⭐" },
-    { id:"i4", className:"bg-icon bolt fast", style:{ right:"10%", bottom:"18%" }, label:"⚡" },
-    { id:"i5", className:"bg-icon note slow sm", style:{ left:"48%", top:"6%" }, label:"✏️" },
-    { id:"i6", className:"bg-icon book sm fast", style:{ left:"78%", top:"30%" }, label:"🎧" },
-  ];
-
-  /* parallax: move icons slightly with mouse movement */
-  useEffect(()=>{
-    function onMove(e){
-      const rect = bgRef.current?.getBoundingClientRect();
-      if(!rect) return;
-      const cx = rect.left + rect.width/2;
-      const cy = rect.top + rect.height/2;
-      const dx = (e.clientX - cx) / rect.width; // -0.5..0.5
-      const dy = (e.clientY - cy) / rect.height;
-      // update each icon transform based on dataset speed
-      const nodes = bgRef.current?.querySelectorAll(".bg-icon");
-      if(nodes){
-        nodes.forEach((n, idx)=>{
-          const speed = n.className.includes("fast") ? 28 : 14;
-          const tx = dx * speed * (idx%2===0 ? 1 : -1);
-          const ty = dy * speed * (idx%2===0 ? -1 : 1);
-          n.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-        });
-      }
-    }
-    window.addEventListener("mousemove", onMove);
-    return ()=> window.removeEventListener("mousemove", onMove);
-  },[]);
-
-  /* small click on bg icon - playful effect */
-  function handleIconClick(e, id){
-    const el = e.currentTarget;
-    // quick sparkle
-    const sp = document.createElement("div");
-    sp.className = "sparkle-mini";
-    sp.style.left = (el.getBoundingClientRect().left + el.offsetWidth/2) + "px";
-    sp.style.top  = (el.getBoundingClientRect().top + el.offsetHeight/2) + "px";
-    document.body.appendChild(sp);
-    setTimeout(()=> sp.remove(), 800);
-    beep();
-    showToast("Nice pick!");
-  }
-
-  async function handleSignUp(e){
+  async function handleSignUp(e) {
     e.preventDefault();
-    setLoading(true);
+    setError("");
+    setSuccess("");
+    setSaving(true);
+
     try {
-      const cred = await createUserWithEmailAndPassword(auth, email, pw);
-      const uid = cred.user.uid;
-      await setDoc(doc(db,"profiles", uid), {
-        uid, name, email, university, skills: [], availability: ""
-      });
-      setLoading(false);
-      confettiBurst();
-      beep();
-      showToast("Welcome! Account ready 🎉");
-      setTimeout(()=> navigate("/profile"), 800);
-    } catch(err){
-      setLoading(false);
-      alert("Error: " + err.message);
+      // create user with email/password
+      const userCred = await createUserWithEmailAndPassword(auth, email, password);
+
+      // set displayName on the Firebase auth profile
+      try {
+        await updateProfile(userCred.user, { displayName: name });
+      } catch (updErr) {
+        console.warn("updateProfile error", updErr);
+      }
+
+      // write a minimal profile document to Firestore
+      try {
+        const profileRef = doc(db, "profiles", userCred.user.uid);
+        await setDoc(profileRef, {
+          uid: userCred.user.uid,
+          name: name || "",
+          email: userCred.user.email,
+          university: university || "",
+          skills: [],
+          anonymous: false,
+          createdAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (dbErr) {
+        console.warn("Failed to write profile to Firestore", dbErr);
+      }
+
+      setSuccess("Account created — you can now sign in.");
+      playSuccess && playSuccess();
+      setName(""); setUniversity(""); setEmail(""); setPassword("");
+    } catch (err) {
+      console.error("signup error", err);
+      setError(err.message || "Sign up failed");
+    } finally {
+      setSaving(false);
     }
   }
 
   return (
-    <div style={{position:"relative", overflow:"visible"}}>
-      {/* animated background - placed under the card */}
-      <div className="animated-bg" ref={bgRef} aria-hidden>
-        {icons.map(ic => (
-          <div key={ic.id}
-               className={ic.className + " parallax"}
-               style={{ position:"absolute", ...ic.style, zIndex:1 }}
-               onMouseDown={(e)=>handleIconClick(e, ic.id)}
-               role="button"
-               aria-label="decorative"
-          >
-            <div style={{fontSize:28}}>{ic.label}</div>
-          </div>
-        ))}
-      </div>
+    <div style={{ position: "relative", padding: 24 }}>
+      <div className="panel-playful page-content card playful" style={{ maxWidth: 840, margin: "28px auto", position: "relative" }}>
+        <h2 style={{ marginTop: 0 }}>Create an account</h2>
+        <p style={{ color: "var(--muted)" }}>Sign up with your email so you can save your profile and matches.</p>
 
-      <div className="page-card-with-bg card playful page-content" style={{maxWidth:720, margin:"28px auto", position:"relative"}}>
-        <h2 style={{marginTop:0}}>Sign up — join the community</h2>
-        <p style={{color:"var(--muted)"}}>Create an account to find students from your university.</p>
+        {error && <div style={{ color: "#E84A4A", marginBottom: 10 }}>{error}</div>}
+        {success && <div style={{ color: "#2F9E44", marginBottom: 10 }}>{success}</div>}
 
-        <form onSubmit={handleSignUp} style={{marginTop:12}}>
-          <label>Name</label>
-          <input className="input" value={name} onChange={e=>setName(e.target.value)} required />
+        <form onSubmit={handleSignUp} style={{ display: "grid", gap: 10 }}>
+          <label style={{ fontWeight: 700 }}>Full name</label>
+          <input className="input" value={name} onChange={e => setName(e.target.value)} required onFocus={playHover} />
 
-          <label>University</label>
-          <div style={{display:"flex", gap:8, alignItems:"center"}}>
-            <input className="input" value={university} onChange={e=>setUniversity(e.target.value)} placeholder="e.g., University of Ghana" required />
-            <div style={{paddingLeft:8}}><FaUniversity style={{color:"var(--muted)"}}/></div>
-          </div>
+          <label style={{ fontWeight: 700 }}>University</label>
+          <input className="input" value={university} onChange={e => setUniversity(e.target.value)} placeholder="e.g., UG, KNUST" />
 
-          <label>Email</label>
-          <input className="input" type="email" value={email} onChange={e=>setEmail(e.target.value)} required />
+          <label style={{ fontWeight: 700 }}>Email</label>
+          <input className="input" value={email} onChange={e => setEmail(e.target.value)} type="email" required />
 
-          <label>Password</label>
-          <input className="input" type="password" value={pw} onChange={e=>setPw(e.target.value)} required />
+          <label style={{ fontWeight: 700 }}>Password</label>
+          <input className="input" value={password} onChange={e => setPassword(e.target.value)} type="password" required />
 
-          <div style={{display:"flex", gap:12, marginTop:14}}>
-            <button type="submit" className="super-btn blue" onClick={()=>{ /* ripple handled globally if desired */ }}>
-              {loading ? "Creating..." : "Create account"}
+          <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 8 }}>
+            <button
+              type="submit"
+              className="super-btn mint"
+              style={{ padding: "10px 16px" }}
+              onMouseDown={playClick}
+            >
+              {saving ? "Creating..." : "Create account"}
             </button>
-            <button type="button" className="super-btn peach" onClick={() => { confettiBurst(); beep(); showToast("Cancelled"); }}>
-              Cancel
+
+            <button
+              type="button"
+              className="super-btn peach"
+              onClick={() => { setName(""); setUniversity(""); setEmail(""); setPassword(""); playClick(); }}
+            >
+              Clear
             </button>
+
+            <div style={{ marginLeft: "auto", color: "var(--muted)" }}>
+              <small>Already have an account? <a href="/signin">Sign in</a></small>
+            </div>
           </div>
         </form>
+
+        {/* small floating icons to keep look consistent */}
+        <div className="float-icon float-2" style={{ position: "absolute", right: 8, top: -12 }}>📚</div>
+        <div className="float-icon float-1" style={{ position: "absolute", left: 12, bottom: -10 }}>✨</div>
       </div>
     </div>
   );
 }
+
 
 
 
