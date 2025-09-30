@@ -29,5 +29,24 @@ Built with **React (Vite)**, **Firebase**, and deployed with **Vercel**.
 git clone https://github.com/donettaaa/study-group-matchmaker.git
 cd study-group-matchmaker
 
-## Install dependencies - npm install
+Install dependencies - npm install
+Target Users
+University students looking for study partners
 
+Students who prefer fun, interactive tools for collaboration
+
+📅 Implementation Timeline
+
+Week 1: UI/UX in Figma
+
+Week 2: Frontend setup in React + Firebase auth
+
+Week 3: Matching engine and animations
+
+Week 4: Deployment + testing on Vercel
+
+---
+
+## ✅ 5. Submission checklist
+- Working **deployed URL**  
+- GitHub repo with code + README  
