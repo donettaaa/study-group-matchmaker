@@ -1,0 +1,540 @@
+/* src/styles.css — consolidated, validated CSS for the whole app */
+
+/* Google fonts - keep only one import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap');
+
+:root{
+  /* Primary palette */
+  --bg:        #FFF9F6;    /* warm off-white */
+  --card:      #FFFFFF;
+  --text:      #1E2836;
+  --muted:     #6B7280;
+
+  --blue:      #276EF1;
+  --peach:     #FFB997;
+  --coral:     #F48C3B;
+  --mint:      #4DB6A3;
+  --lavender:  #A79DF7;
+  --yellow:    #F8D049;
+
+  /* playful palette */
+  --p-blue: #276EF1;
+  --p-peach: #FFB997;
+  --p-coral: #F48C3B;
+  --p-mint: #4DB6A3;
+  --p-lav: #A79DF7;
+  --p-yellow: #F8D049;
+
+  --glass:     rgba(255,255,255,0.85);
+  --shadow:    rgba(16,20,40,0.08);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+/* ---------- Base ---------- */
+*{ box-sizing:border-box; }
+html,body,#root{ height:100%; }
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: linear-gradient(180deg,#fffaf8,#f6fbff 60%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+.container{ max-width:1100px; margin:0 auto; padding:28px; }
+
+/* ---------- Header ---------- */
+.header{ padding:18px 0; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand{ color:var(--p-coral); font-family: 'Poppins', sans-serif; font-weight:700; font-size:20px; letter-spacing:0.2px; }
+.nav a{ margin-left:16px; text-decoration:none; color:var(--muted); font-weight:600; }
+.nav a:hover{ color:var(--blue); }
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--card);
+  border-radius:var(--radius-md);
+  padding:20px;
+  box-shadow: 0 14px 40px var(--shadow);
+  border: 1px solid rgba(16,20,40,0.03);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{ transform: translateY(-6px); box-shadow: 0 22px 50px rgba(16,20,40,0.12); }
+
+/* ---------- Hero (kept safe; homepage untouched) ---------- */
+.hero{
+  display:flex;
+  gap:28px;
+  align-items:center;
+  margin:36px 0;
+}
+.hero-left{ flex:1; }
+.hero-right{ flex:1; display:flex; justify-content:flex-end; }
+
+.hero-title{
+  font-family:'Poppins', sans-serif;
+  font-size:38px;
+  margin:0 0 12px;
+  color:var(--text);
+  line-height:1.05;
+}
+.hero-sub{
+  color:var(--muted);
+  margin:0 0 18px 0;
+  font-size:16px;
+}
+
+/* Hero visual building blocks */
+.hero-visual{
+  width:520px;
+  min-height:360px;
+  border-radius:18px;
+  background: linear-gradient(180deg, rgba(41,110,241,0.06), rgba(244,140,59,0.03));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 24px 40px rgba(16,20,40,0.06);
+  border:1px solid rgba(16,20,40,0.04);
+}
+.panel{
+  width:86%;
+  height:78%;
+  background:var(--card);
+  border-radius:14px;
+  box-shadow: 0 8px 22px rgba(16,20,40,0.06);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.avatar{ width:44px; height:44px; border-radius:10px; background:linear-gradient(90deg,var(--peach),var(--blue)); }
+
+/* ---------- Badges / Pills ---------- */
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 14px; border-radius:999px; font-weight:700; font-size:13px;
+  box-shadow: 0 6px 18px rgba(16,20,40,0.04);
+}
+.badge.blue{ background: linear-gradient(90deg, rgba(39,110,241,0.12), rgba(39,110,241,0.06)); color:var(--blue); }
+.badge.peach{ background: linear-gradient(90deg, rgba(255,185,150,0.12), rgba(255,185,150,0.04)); color:var(--coral); }
+.badge.mint{ background: linear-gradient(90deg, rgba(77,182,163,0.12), rgba(77,182,163,0.04)); color:var(--mint); }
+.badge.lav{ background: linear-gradient(90deg, rgba(167,157,247,0.12), rgba(167,157,247,0.04)); color:var(--lavender); }
+
+/* ---------- Buttons & inputs ---------- */
+.input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(16,20,40,0.06);
+  margin-top:8px;
+  margin-bottom:12px;
+  font-size:14px;
+  background: linear-gradient(180deg,#fff,#fbfbff);
+  transition: box-shadow .18s ease, transform .12s ease, border-color .12s ease;
+}
+.input:focus{
+  outline:none;
+  box-shadow: 0 12px 30px rgba(39,110,241,0.12);
+  transform: translateY(-4px);
+  border-color: rgba(39,110,241,0.6);
+}
+
+/* simple button style (kept for some components) */
+.button{
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(90deg,var(--blue), #2266e6);
+  color:white; padding:12px 14px; border-radius:12px; border:none; cursor:pointer; font-weight:800;
+  box-shadow: 0 10px 20px rgba(41,110,241,0.12);
+  transition: transform .14s cubic-bezier(.2,.9,.3,1), box-shadow .14s ease;
+}
+.button:hover{ transform: translateY(-4px) scale(1.02); box-shadow: 0 18px 36px rgba(41,110,241,0.18); }
+.button:active{ transform: translateY(1px) scale(.98); }
+
+/* playful "play-btn" used on SignUp/Profile/Matches */
+.play-btn{
+  --r:36px;
+  position:relative; overflow:hidden; padding:12px 18px; border-radius:16px;
+  font-weight:900; color:#fff; cursor:pointer; border:none; display:inline-flex; align-items:center; gap:10px;
+  box-shadow: 0 18px 44px rgba(16,20,40,0.12);
+  transition: transform .12s cubic-bezier(.2,.9,.3,1);
+}
+.play-btn:hover{ transform: translateY(-6px) scale(1.02); }
+.play-btn:active{ transform: translateY(2px) scale(.98); }
+
+/* color variants */
+.play-btn.blue{ background: linear-gradient(90deg, var(--p-blue), #1e63e9); }
+.play-btn.peach{ background: linear-gradient(90deg, var(--p-peach), var(--p-coral)); }
+.play-btn.mint{ background: linear-gradient(90deg, var(--p-mint), #35A587); }
+.play-btn.lav{ background: linear-gradient(90deg, var(--p-lav), #7f70ff); }
+
+/* ripple effect */
+.play-btn .ripple{ position:absolute; width:20px; height:20px; border-radius:50%; transform:scale(0); opacity:.6; background: rgba(255,255,255,0.36); left:0; top:0; pointer-events:none; animation:none; }
+.play-btn.ripple-anim .ripple{ animation: rippleAnim .7s ease forwards; }
+@keyframes rippleAnim{ to { transform: scale(18); opacity:0; } }
+
+/* icon bounce */
+.icon-bounce{ transition: transform .28s cubic-bezier(.2,.9,.3,1); display:inline-block; }
+.play-btn:hover .icon-bounce { transform: translateY(-6px) rotate(-6deg) scale(1.08); }
+
+/* ---------- Playful page decorations (blobs, floaties, confetti) ---------- */
+
+/* play-bg & blobs */
+.play-bg{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+.blob{ position:absolute; border-radius:40%; filter: blur(28px) saturate(120%); opacity:.74; transform-origin:center; animation: blobFloat 8s ease-in-out infinite; }
+.blob.one{ width:360px; height:360px; left:-80px; top:-60px; background: radial-gradient(circle at 20% 30%, var(--p-peach), rgba(255,185,151,0.6)); animation-duration:9s; }
+.blob.two{ width:320px; height:320px; right:-100px; top:40px; background: radial-gradient(circle at 70% 30%, var(--p-lav), rgba(167,157,247,0.6)); animation-duration:7s; animation-delay:1s; }
+.blob.three{ width:260px; height:260px; left:40%; bottom:-80px; background: radial-gradient(circle at 20% 60%, var(--p-mint), rgba(77,182,163,0.5)); animation-duration:10s; animation-delay:0.4s; }
+
+@keyframes blobFloat {
+  0%{ transform: translateY(0) scale(1) rotate(0deg); }
+  50%{ transform: translateY(-18px) scale(1.07) rotate(7deg); }
+  100%{ transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+/* floating shapes */
+.floaty-shape{ position:absolute; width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; box-shadow: 0 10px 26px rgba(16,20,40,0.12); animation: floaty 6s ease-in-out infinite; z-index:0; }
+.floaty-shape.small{ width:40px; height:40px; border-radius:10px; }
+.floaty-shape.tiny{ width:28px; height:28px; border-radius:8px; }
+@keyframes floaty{ 0%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-12px) rotate(6deg);} 100%{ transform: translateY(0) rotate(0deg);} }
+
+/* confetti */
+.confetti-wrap{ position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+.confetti-piece{ position:absolute; width:14px; height:18px; opacity:0; border-radius:2px; transform-origin:center; animation: confetti-fall 1600ms cubic-bezier(.12,.7,.2,1) forwards; }
+@keyframes confetti-fall { 0%{ opacity:1; transform: translateY(-10vh) rotate(0deg);} 80%{ opacity:1;} 100%{ transform: translateY(120vh) rotate(720deg); opacity:0; } }
+
+/* sparkle */
+.sparkle{ position:absolute; width:14px; height:14px; border-radius:50%; animation: sparklePop .6s ease forwards; }
+@keyframes sparklePop { 0%{ opacity:0; transform: scale(.4) translateY(8px);} 50%{ opacity:1; transform: scale(1.12) translateY(-4px);} 100%{ opacity:0; transform: scale(1.6) translateY(-18px);} }
+
+/* toast */
+.toast{ position:fixed; right:20px; top:20px; z-index:10001; background: linear-gradient(90deg,#ffffff, rgba(255,255,255,0.94)); border-left:6px solid var(--p-peach); padding:12px 16px; border-radius:12px; box-shadow: 0 18px 50px rgba(16,20,40,0.12); font-weight:700; color:var(--text); transform: translateY(-8px); opacity:0; animation: toastIn .32s ease .05s forwards; }
+@keyframes toastIn{ to{ transform: translateY(0); opacity:1; } }
+
+/* ---------- Animations for elements ---------- */
+.fade-in{ animation: fadeIn .6s ease both; }
+.slide-up{ animation: slideUp .56s cubic-bezier(.2,.9,.3,1) both; }
+.slide-left{ animation: slideLeft .56s cubic-bezier(.2,.9,.3,1) both; }
+.slide-right{ animation: slideRight .56s cubic-bezier(.2,.9,.3,1) both; }
+
+@keyframes fadeIn{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform: translateY(0);} }
+@keyframes slideUp{ from{ opacity:0; transform: translateY(18px);} to{ opacity:1; transform: translateY(0);} }
+@keyframes slideLeft{ from{ opacity:0; transform: translateX(-26px);} to{ opacity:1; transform: translateX(0);} }
+@keyframes slideRight{ from{ opacity:0; transform: translateX(26px);} to{ opacity:1; transform: translateX(0);} }
+
+/* card pop */
+.card.playful{ transform-origin:center; animation: cardPop .5s cubic-bezier(.2,.9,.3,1); }
+@keyframes cardPop{ from{ opacity:0; transform: translateY(14px) scale(.985); } to{ opacity:1; transform: translateY(0) scale(1); } }
+
+/* responsive small tweaks */
+@media (max-width:980px){
+  .hero{ flex-direction:column; }
+  .grid-3{ grid-template-columns:1fr; }
+  .hero-right{ justify-content:center; }
+  .blob.one, .blob.two{ display:none; }
+}
+
+/* -------------------- STUDENT-FUN: moving icons, parallax & playful UI -------------------- */
+
+/* container for animated background icons used on pages (not homepage) */
+.animated-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* a single animated icon */
+.bg-icon {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 20px 50px rgba(16,20,40,0.12);
+  transform-origin: center;
+  transition: transform .18s ease, opacity .18s ease;
+  will-change: transform, opacity;
+  pointer-events: auto; /* we will attach onHover/click handlers in React */
+}
+
+/* different colors & sizes */
+.bg-icon.sketch { background: linear-gradient(90deg,#FFB997,#F48C3B); }
+.bg-icon.book  { background: linear-gradient(90deg,#276EF1,#A79DF7); }
+.bg-icon.star  { background: linear-gradient(90deg,#4DB6A3,#79d4b4); }
+.bg-icon.bolt  { background: linear-gradient(90deg,#F8D049,#FFB997); }
+.bg-icon.note  { background: linear-gradient(90deg,#A79DF7,#7f70ff); }
+
+/* subtle floating animation */
+@keyframes floatSlow {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.bg-icon { animation: floatSlow 6.5s ease-in-out infinite; }
+
+/* hover/click playful scale */
+.bg-icon:hover { transform: scale(1.18) rotate(-6deg) translateY(-6px); cursor: pointer; }
+.bg-icon:active { transform: scale(.96) rotate(6deg) translateY(2px); }
+
+/* smaller variant */
+.bg-icon.sm { width:46px; height:46px; border-radius:10px; font-size:14px; }
+
+/* parity for different starting speeds */
+.bg-icon.slow { animation-duration:8.5s; }
+.bg-icon.fast { animation-duration:5.4s; }
+
+/* parallax transform helper (applied inline via style by React) */
+.parallax { transition: transform .12s linear; }
+
+/* page card should sit above animated background */
+.page-card-with-bg { position: relative; z-index:2; overflow: visible; }
+
+/* Buttons — extra lively */
+.super-btn{
+  --padx: 16px; --pady:12px;
+  display:inline-flex; align-items:center; gap:10px;
+  padding:var(--pady) var(--padx);
+  border-radius:14px; border:none; color:white; font-weight:900; cursor:pointer;
+  box-shadow: 0 18px 36px rgba(16,20,40,0.12);
+  transform-origin:center;
+  transition: transform .14s cubic-bezier(.2,.9,.3,1), box-shadow .14s ease;
+}
+.super-btn:hover{ transform: translateY(-8px) scale(1.06) rotate(-1deg); box-shadow: 0 28px 60px rgba(16,20,40,0.18); }
+.super-btn:active{ transform: translateY(2px) scale(.98) rotate(6deg); }
+
+/* color variants */
+.super-btn.blue{ background: linear-gradient(90deg,#276EF1,#1e63e9); }
+.super-btn.peach{ background: linear-gradient(90deg,#FFB997,#F48C3B); }
+.super-btn.mint{ background: linear-gradient(90deg,#4DB6A3,#35A587); }
+.super-btn.lav{ background: linear-gradient(90deg,#A79DF7,#7f70ff); }
+
+/* wiggle on long hover */
+.super-btn:hover { animation: wobbleX 1.4s ease-in-out infinite; }
+@keyframes wobbleX {
+  0%{ transform: translateY(-8px) rotate(-1deg) scale(1.06); }
+  25%{ transform: translateY(-10px) rotate(3deg) scale(1.07); }
+  50%{ transform: translateY(-8px) rotate(-1deg) scale(1.06); }
+  75%{ transform: translateY(-10px) rotate(3deg) scale(1.07); }
+  100%{ transform: translateY(-8px) rotate(-1deg) scale(1.06); }
+}
+
+/* small sparkle used for invites */
+.sparkle-mini {
+  position: absolute; width:10px; height:10px; border-radius:50%;
+  background: radial-gradient(circle,#FFF9E6,#FFD26B);
+  box-shadow: 0 8px 26px rgba(248,208,73,0.18), inset 0 -6px 10px rgba(255,255,255,0.18);
+  transform: scale(.4); opacity:0;
+  animation: sparklePop .7s ease forwards;
+}
+@keyframes sparklePop {
+  0%{ opacity:0; transform: scale(.3) translateY(6px); }
+  40%{ opacity:1; transform: scale(1.12) translateY(-6px); }
+  100%{ opacity:0; transform: scale(1.4) translateY(-18px); }
+}
+
+/* ensure pages remain readable */
+.page-content { position: relative; z-index: 3; }
+
+/* small responsive adjustments */
+@media (max-width:900px) {
+  .bg-icon { width:56px; height:56px; }
+  .super-btn { --padx:12px; --pady:10px; }
+}
+
+/* ================= PROFILE & MATCHES — LOUD, COLORFUL, INTERACTIVE ================= */
+
+/* profile page specific background */
+.profile-bg, .matches-bg {
+  position: relative;
+  overflow: visible;
+  padding-top: 8px;
+}
+
+/* animated icon cloud (left/right slide + float) */
+.icon-cloud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* each bubble icon */
+.bubble-icon {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  display:flex; align-items:center; justify-content:center;
+  color:white; font-weight:800; font-size:26px;
+  box-shadow: 0 22px 50px rgba(16,20,40,0.14);
+  transform-origin:center;
+  opacity:0;
+}
+
+/* color variants */
+.bubble-icon.c1{ background: linear-gradient(90deg,#FFB997,#F48C3B); }
+.bubble-icon.c2{ background: linear-gradient(90deg,#276EF1,#7E9BFF); }
+.bubble-icon.c3{ background: linear-gradient(90deg,#4DB6A3,#79d4b4); }
+.bubble-icon.c4{ background: linear-gradient(90deg,#A79DF7,#7F70FF); }
+.bubble-icon.c5{ background: linear-gradient(90deg,#F8D049,#FFB997); }
+
+/* slide-in from left / right & float */
+@keyframes slideInLeft { from{ transform: translateX(-120px) scale(.8); opacity:0 } to { transform: translateX(0) scale(1); opacity:1 } }
+@keyframes slideInRight{ from{ transform: translateX(120px) scale(.8); opacity:0 } to { transform: translateX(0) scale(1); opacity:1 } }
+@keyframes bubbleFloat { 0%{ transform: translateY(0) } 50%{ transform: translateY(-18px) } 100%{ transform: translateY(0) } }
+
+/* apply different timings */
+.bubble-icon.in-left { animation: slideInLeft .8s cubic-bezier(.2,.9,.3,1) forwards, bubbleFloat 6s ease-in-out infinite; }
+.bubble-icon.in-right{ animation: slideInRight .8s cubic-bezier(.2,.9,.3,1) forwards, bubbleFloat 7s ease-in-out infinite; }
+.bubble-icon.fast{ animation-duration: .6s, 4.6s; }
+.bubble-icon.slow{ animation-duration: 1.1s, 8.2s; }
+
+/* hover/click emphasis (user can click icons) */
+.bubble-icon:hover{ transform: scale(1.14) rotate(-6deg); cursor:pointer; filter:brightness(1.06); }
+.bubble-icon:active{ transform: scale(.98) rotate(8deg) }
+
+/* wave bar at bottom of profile, decorative */
+.wave-clip {
+  width:100%;
+  height:84px;
+  margin-top:18px;
+  overflow:hidden;
+  filter: drop-shadow(0 -8px 18px rgba(16,20,40,0.06));
+}
+.wave {
+  width:200%;
+  height:100%;
+  background: linear-gradient(90deg, rgba(41,110,241,0.06), rgba(244,140,59,0.04));
+  transform: translateX(0);
+  animation: waveMove 9s linear infinite;
+  border-radius: 28% 72% 38% 62% / 30% 30% 70% 70%;
+  opacity:0.9;
+}
+@keyframes waveMove { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* colorful panels for profile & match cards so they pop */
+.panel-playful {
+  background: linear-gradient(180deg,#fff,#fffcff);
+  border-radius:16px;
+  padding:18px;
+  box-shadow: 0 16px 40px rgba(16,20,40,0.08);
+  border: 1px solid rgba(16,20,40,0.04);
+  position: relative;
+  z-index: 2;
+}
+
+/* flying-in cards for matches */
+.match-card {
+  border-radius:14px;
+  padding:14px;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  box-shadow: 0 12px 36px rgba(16,20,40,0.06);
+  transform-origin:left center;
+  opacity:0;
+  animation: cardFly 600ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes cardFly { from { transform: translateX(24px) rotate(-2deg) scale(.995); opacity:0 } to { transform: translateX(0) rotate(0) scale(1); opacity:1 } }
+
+/* tag chips */
+.chip { display:inline-block; padding:8px 12px; border-radius:999px; font-weight:700; margin-right:8px; font-size:13px; }
+.chip.blue{ background: rgba(39,110,241,0.12); color:var(--blue); }
+.chip.peach{ background: rgba(244,140,59,0.12); color:var(--coral); }
+.chip.mint{ background: rgba(77,182,163,0.12); color:var(--mint); }
+
+/* tiny sparkle for invites */
+.sparkle-mini {
+  position:absolute; width:12px; height:12px; border-radius:50%;
+  background: radial-gradient(circle,#FFF9E6,#FFD26B);
+  box-shadow: 0 8px 26px rgba(248,208,73,0.18), inset 0 -6px 10px rgba(255,255,255,0.18);
+  transform: scale(.4); opacity:0;
+  animation: sparklePop .7s ease forwards;
+}
+@keyframes sparklePop { 0%{ opacity:0; transform: scale(.2) translateY(8px);} 50%{ opacity:1; transform: scale(1.12) translateY(-6px);} 100%{ opacity:0; transform: scale(1.6) translateY(-18px);} }
+
+/* make super buttons bolder here */
+.super-btn{ border-radius:14px; padding:12px 16px; font-weight:900; letter-spacing:0.6px; }
+.super-btn.big{ padding:14px 20px; font-size:16px; }
+
+/* ensure animation isolation (so homepage not affected) */
+.profile-bg .bubble-icon, .matches-bg .bubble-icon { pointer-events:auto; }
+
+
+/* float-icon used on homepage only */
+.float-icon{
+  position:absolute;
+  width:56px; height:56px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  color:white; font-weight:800;
+  z-index:1;
+  box-shadow: 0 14px 36px rgba(16,20,40,0.12);
+  transform-origin:center;
+  animation: floatySlow 5.5s ease-in-out infinite;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  mix-blend-mode: multiply;
+}
+
+/* quick positioning presets (float-1..5 used in Landing.jsx) */
+.float-1{ top: -8px; left: 8px; background: linear-gradient(90deg, #FFB997, #F48C3B); }
+.float-2{ top: 40px; right: 12px; background: linear-gradient(90deg, #276EF1, #A79DF7); }
+.float-3{ top: 110px; right: 140px; background: linear-gradient(90deg, #4DB6A3, #79d4b4); }
+.float-4{ right: 12px; bottom: 10px; background: linear-gradient(90deg,#F8D049,#FFB997); width:34px; height:34px; font-size:14px; }
+.float-5{ left: 6px; top: 24px; background: linear-gradient(90deg,#A79DF7,#276EF1); width:34px; height:34px; font-size:14px; }
+
+@keyframes floatySlow {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity:0.95; }
+  45% { transform: translateY(-14px) rotate(8deg) scale(1.04); opacity:1; }
+  100% { transform: translateY(0) rotate(0deg) scale(1); opacity:0.95; }
+}
+
+/* bubble behaviour for buttons already included earlier as .bubble-btn */
+
+/* ---- Memory match game tile styles ---- */
+.memory-tile {
+  perspective: 900px;
+  height: 110px;
+  border-radius: 12px;
+  overflow: visible;
+  position: relative;
+}
+.memory-tile .tile-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 430ms cubic-bezier(.2,.9,.3,1);
+  border-radius:12px;
+}
+.memory-tile .tile-front, .memory-tile .tile-back {
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:12px;
+}
+.memory-tile .tile-front {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(16,20,40,0.04);
+  box-shadow: 0 12px 36px rgba(16,20,40,0.06);
+}
+.memory-tile .tile-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* flipped state */
+.memory-tile.flipped .tile-inner { transform: rotateY(180deg); }
+
+/* small responsive */
+@media (max-width:900px) {
+  .memory-tile { height: 94px; }
+  .memory-tile .tile-inner { transition-duration: 360ms; }
+}
